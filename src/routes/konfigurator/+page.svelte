@@ -2,6 +2,7 @@
     import Konfigurator from '#lib/components/Konfigurator.svelte';
 
     let bodyColor = $state('#a63232');
+    let selectedPickguard = $state(0);
 
     const colors = [
         { name: 'Fiesta Red', value: '#a63232' },
@@ -9,6 +10,24 @@
         { name: 'Olympic White', value: '#e6d9bd' },
         { name: 'Lake Placid Blue', value: '#416b8c' },
         { name: 'Surf Green', value: '#91b5a1' }
+    ];
+
+    const pickguards = [
+        {
+            name: 'White Plastic',
+            color: '#f5f3ed',
+            metalness: 0
+        },
+        {
+            name: 'Black Plastic',
+            color: '#151515',
+            metalness: 0
+        },
+        {
+            name: 'Brushed Aluminium',
+            color: '#b8b8b8',
+            metalness: 0.7
+        }
     ];
 </script>
 
@@ -49,7 +68,11 @@
                 </p>
             </div>
 
-            <Konfigurator {bodyColor} />
+            <Konfigurator
+                {bodyColor}
+                pickguardColor={pickguards[selectedPickguard].color}
+                pickguardMetalness={pickguards[selectedPickguard].metalness}
+            />
 
             <div class="absolute bottom-6 left-6 text-xs text-black/50">
                 Ziehen zum Drehen · Scrollen zum Zoomen
@@ -91,7 +114,31 @@
             </div>
 
             <div class="border-t border-black/10 py-6">
+
                 <h3 class="font-semibold">02 — Schlagbrett</h3>
+
+                <div class="mt-4 space-y-2">
+                    {#each pickguards as pickguard, index}
+
+                        <button
+                            onclick={() => selectedPickguard = index}
+                            aria-pressed={selectedPickguard === index}
+                            class="flex w-full items-center gap-3 border px-4 py-3 text-left text-sm transition hover:border-black
+                            {selectedPickguard === index
+                                ? 'border-black bg-black/5'
+                                : 'border-black/10'}"
+                        >
+                            <span
+                                class="size-6 border border-black/10"
+                                style:background-color={pickguard.color}
+                            ></span>
+
+                            {pickguard.name}
+                        </button>
+
+                    {/each}
+                </div>
+
             </div>
 
             <div class="border-t border-black/10 py-6">

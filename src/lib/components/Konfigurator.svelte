@@ -2,7 +2,11 @@
     import { Canvas, T } from '@threlte/core';
     import { OrbitControls } from '@threlte/extras';
 
-    let { bodyColor = '#a63232' } = $props();
+    let {
+        bodyColor = '#a63232',
+        pickguardColor = '#f5f3ed',
+        pickguardMetalness = 0
+    } = $props();
 </script>
 
 <div class="h-[600px] w-full">
@@ -30,6 +34,15 @@
         <T.Mesh>
             <T.BoxGeometry args={[2, 2, 2]} />
             <T.MeshStandardMaterial color={bodyColor} />
+        </T.Mesh>
+
+        <T.Mesh position={[0, 0, 1.05]}>
+            <T.BoxGeometry args={[1.5, 1.5, 0.1]} />
+            <T.MeshStandardMaterial
+                color={pickguardColor}
+                metalness={pickguardMetalness}
+                roughness={0.4}
+            />
         </T.Mesh>
 
     </Canvas>
