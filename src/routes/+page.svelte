@@ -64,3 +64,77 @@
     </div>
 
 </section>
+
+<section class="border-t border-black/10 bg-[#202020] text-[#f5f3ed]">
+    <div class="mx-auto max-w-7xl px-8 py-20">
+
+        <p class="mb-4 text-xs font-semibold tracking-[0.25em] uppercase text-[#d98a80]">
+            Individuelle Gestaltung
+        </p>
+
+        <h2 class="text-4xl font-bold tracking-tight md:text-5xl">
+            Deine Gitarre. Deine Entscheidung.
+        </h2>
+
+        <p class="mt-5 max-w-xl leading-relaxed text-white/60">
+            Von der Farbe bis zur Ausstattung – gestalte eine
+            Stratocaster, die zu deinem persönlichen Stil passt.
+        </p>
+
+        <div class="mt-12 grid gap-10 md:grid-cols-3">
+
+            <div class="border-t border-white/20 pt-6">
+                <span class="text-sm text-[#d98a80]">01 /</span>
+
+                <h3 class="mt-6 text-2xl font-bold">Korpusfarbe</h3>
+
+                <p class="mt-3 leading-relaxed text-white/60">
+                    Wähle zwischen klassischen und modernen Farben
+                    für den Korpus deiner Gitarre.
+                </p>
+
+                <div class="mt-6 flex gap-3">
+                    <div class="size-8 rounded-full bg-[#a63232]"></div>
+                    <div class="size-8 rounded-full bg-[#101010]"></div>
+                    <div class="size-8 rounded-full bg-[#e6d9bd]"></div>
+                    <div class="size-8 rounded-full bg-[#7195a6]"></div>
+                    <div class="size-8 rounded-full bg-[#64745d]"></div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-6">
+                <span class="text-sm text-[#d98a80]">02 /</span>
+
+                <h3 class="mt-6 text-2xl font-bold">Material</h3>
+
+                <p class="mt-3 leading-relaxed text-white/60">
+                    Verändere das Schlagbrett und stimme die
+                    Materialien auf das Design deiner Gitarre ab.
+                </p>
+
+                <div class="mt-6 flex gap-3">
+                    <div class="h-8 w-16 bg-[#f5f3ed]"></div>
+                    <div class="h-8 w-16 bg-[#8a8a8a]"></div>
+                    <div class="h-8 w-16 bg-[#101010]"></div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-6">
+                <span class="text-sm text-[#d98a80]">03 /</span>
+
+                <h3 class="mt-6 text-2xl font-bold">Ausstattung</h3>
+
+                <p class="mt-3 leading-relaxed text-white/60">
+                    Passe einzelne Bauteile deiner Stratocaster an
+                    und betrachte die Veränderungen direkt in 3D.
+                </p>
+
+                <a href="/konfigurator"
+                    class="mt-6 inline-block border-b border-[#d98a80] pb-1 text-sm text-[#d98a80] transition hover:text-white">
+                    Möglichkeiten entdecken →
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
