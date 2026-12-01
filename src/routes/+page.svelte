@@ -138,3 +138,42 @@
         </div>
     </div>
 </section>
+
+<section class="mx-auto max-w-7xl px-8 py-24">
+    <div class="grid items-center gap-12 md:grid-cols-2">
+
+        <div>
+            <p class="mb-4 text-xs font-semibold tracking-[0.25em] uppercase text-[#a63232]">
+                The Stratocaster Experience
+            </p>
+
+            <h2 class="text-5xl font-bold tracking-tight md:text-6xl">
+                Ein Klassiker.<br>
+                Neu interpretiert.
+            </h2>
+
+            <p class="mt-6 max-w-md leading-relaxed text-black/60">
+                Entdecke die Stratocaster aus jeder Perspektive.
+                Drehe das 3D-Modell, betrachte einzelne Details
+                und gestalte deine eigene Kombination aus Farben,
+                Materialien und Ausstattung.
+            </p>
+
+            <a
+                href="/konfigurator"
+                class="mt-8 inline-block bg-[#202020] px-8 py-4 text-white transition hover:bg-[#a63232]"
+            >
+                Konfigurator starten →
+            </a>
+        </div>
+
+        <div class="overflow-hidden bg-[#e9e5dc]">
+            <img
+                src="/images/stratocaster-detail.png"
+                alt="Detailansicht der Fender Stratocaster"
+                class="h-[380px] w-full object-cover"
+            >
+        </div>
+
+    </div>
+</section>
