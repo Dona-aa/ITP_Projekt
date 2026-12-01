@@ -1,3 +1,7 @@
+<script>
+    import Konfigurator from '#lib/components/Konfigurator.svelte';
+</script>
+
 <svelte:head>
     <title>Konfigurator | STRAT.STUDIO</title>
 </svelte:head>
@@ -35,11 +39,7 @@
                 </p>
             </div>
 
-            <div class="flex h-full min-h-[600px] items-center justify-center">
-                <p class="text-sm text-black/40">
-                    3D-Modell
-                </p>
-            </div>
+            <Konfigurator />
 
             <div class="absolute bottom-6 left-6 text-xs text-black/50">
                 Ziehen zum Drehen · Scrollen zum Zoomen
