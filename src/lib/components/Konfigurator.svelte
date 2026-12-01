@@ -5,7 +5,8 @@
     let {
         bodyColor = '#a63232',
         pickguardColor = '#f5f3ed',
-        pickguardMetalness = 0
+        pickguardMetalness = 0,
+        hardwareColor = '#c0c0c0'
     } = $props();
 </script>
 
@@ -42,6 +43,15 @@
                 color={pickguardColor}
                 metalness={pickguardMetalness}
                 roughness={0.4}
+            />
+        </T.Mesh>
+
+        <T.Mesh position={[0, -0.4, 1.2]}>
+            <T.BoxGeometry args={[0.9, 0.3, 0.2]} />
+            <T.MeshStandardMaterial
+                color={hardwareColor}
+                metalness={0.7}
+                roughness={0.3}
             />
         </T.Mesh>
 

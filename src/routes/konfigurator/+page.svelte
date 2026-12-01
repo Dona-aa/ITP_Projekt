@@ -3,6 +3,7 @@
 
     let bodyColor = $state('#a63232');
     let selectedPickguard = $state(0);
+    let hardwareColor = $state('#c0c0c0');
 
     const colors = [
         { name: 'Fiesta Red', value: '#a63232' },
@@ -13,21 +14,15 @@
     ];
 
     const pickguards = [
-        {
-            name: 'White Plastic',
-            color: '#f5f3ed',
-            metalness: 0
-        },
-        {
-            name: 'Black Plastic',
-            color: '#151515',
-            metalness: 0
-        },
-        {
-            name: 'Brushed Aluminium',
-            color: '#b8b8b8',
-            metalness: 0.7
-        }
+        { name: 'White Plastic', color: '#f5f3ed', metalness: 0 },
+        { name: 'Black Plastic', color: '#151515', metalness: 0 },
+        { name: 'Brushed Aluminium', color: '#b8b8b8', metalness: 0.7 }
+    ];
+
+    const hardwareOptions = [
+        { name: 'Chrome', color: '#c0c0c0' },
+        { name: 'Black', color: '#252525' },
+        { name: 'Gold', color: '#c5a353' }
     ];
 </script>
 
@@ -55,14 +50,15 @@
         </p>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+    <div class="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
 
         <div class="relative min-h-[600px] bg-[#e9e5dc]">
 
-            <div class="absolute top-6 left-6">
+            <div class="pointer-events-none absolute top-6 left-6 z-10">
                 <p class="text-xs tracking-widest text-black/50">
                     FENDER STRATOCASTER
                 </p>
+
                 <p class="mt-1 text-sm font-medium">
                     Interaktive 3D-Ansicht
                 </p>
@@ -72,9 +68,10 @@
                 {bodyColor}
                 pickguardColor={pickguards[selectedPickguard].color}
                 pickguardMetalness={pickguards[selectedPickguard].metalness}
+                {hardwareColor}
             />
 
-            <div class="absolute bottom-6 left-6 text-xs text-black/50">
+            <div class="pointer-events-none absolute bottom-6 left-6 text-xs text-black/50">
                 Ziehen zum Drehen · Scrollen zum Zoomen
             </div>
 
@@ -90,7 +87,10 @@
                 Konfiguration
             </h2>
 
-           <div class="mt-8 border-t border-black/10 py-6">
+            <!-- Korpusfarbe -->
+
+            <div class="mt-8 border-t border-black/10 py-6">
+
                 <h3 class="font-semibold">01 — Korpusfarbe</h3>
 
                 <p class="mt-2 text-sm text-black/50">
@@ -98,6 +98,7 @@
                 </p>
 
                 <div class="mt-5 flex flex-wrap gap-3">
+
                     {#each colors as color}
                         <button
                             class="size-10 rounded-full border border-black/10 transition hover:scale-110"
@@ -110,16 +111,20 @@
                             title={color.name}
                         ></button>
                     {/each}
+
                 </div>
+
             </div>
+
+            <!-- Schlagbrett -->
 
             <div class="border-t border-black/10 py-6">
 
                 <h3 class="font-semibold">02 — Schlagbrett</h3>
 
                 <div class="mt-4 space-y-2">
-                    {#each pickguards as pickguard, index}
 
+                    {#each pickguards as pickguard, index}
                         <button
                             onclick={() => selectedPickguard = index}
                             aria-pressed={selectedPickguard === index}
@@ -134,16 +139,46 @@
                             ></span>
 
                             {pickguard.name}
-                        </button>
 
+                        </button>
                     {/each}
+
                 </div>
 
             </div>
 
+            <!-- Hardware -->
+
             <div class="border-t border-black/10 py-6">
+
                 <h3 class="font-semibold">03 — Hardware</h3>
+
+                <div class="mt-4 grid grid-cols-3 gap-2">
+
+                    {#each hardwareOptions as hardware}
+                        <button
+                            onclick={() => hardwareColor = hardware.color}
+                            aria-pressed={hardwareColor === hardware.color}
+                            class="flex flex-col items-center gap-3 border px-3 py-4 text-xs transition hover:border-black
+                            {hardwareColor === hardware.color
+                                ? 'border-black bg-black/5'
+                                : 'border-black/10'}"
+                        >
+                            <span
+                                class="size-8 rounded-full border border-black/10"
+                                style:background-color={hardware.color}
+                            ></span>
+
+                            {hardware.name}
+
+                        </button>
+                    {/each}
+
+                </div>
+
             </div>
+
+            <!-- Tremolohebel -->
 
             <div class="border-t border-black/10 py-6">
                 <h3 class="font-semibold">04 — Tremolohebel</h3>
