@@ -25,6 +25,13 @@
         { name: 'Black', color: '#252525' },
         { name: 'Gold', color: '#c5a353' }
     ];
+
+    function resetConfiguration() {
+        bodyColor = '#a63232';
+        selectedPickguard = 0;
+        hardwareColor = '#c0c0c0';
+        tremoloAngle = 0;
+    }
 </script>
 
 <svelte:head>
@@ -219,7 +226,8 @@
             </div>
 
             <button
-                class="mt-6 w-full border border-black/20 px-6 py-3 text-sm transition hover:bg-[#202020] hover:text-white"
+                onclick={resetConfiguration}
+                class="mt-6 w-full cursor-pointer border border-black/20 px-6 py-3 text-sm transition hover:bg-[#202020] hover:text-white"
             >
                 Konfiguration zurücksetzen
             </button>
