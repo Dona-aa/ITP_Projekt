@@ -6,7 +6,8 @@
         bodyColor = '#a63232',
         pickguardColor = '#f5f3ed',
         pickguardMetalness = 0,
-        hardwareColor = '#c0c0c0'
+        hardwareColor = '#c0c0c0',
+        tremoloAngle = 0
     } = $props();
 </script>
 
@@ -54,6 +55,20 @@
                 roughness={0.3}
             />
         </T.Mesh>
+
+        <T.Group
+            position={[0.4, -0.4, 1.35]}
+            rotation={[0, 0, tremoloAngle * Math.PI / 180]}
+        >
+            <T.Mesh position={[0, 0.5, 0]}>
+                <T.CylinderGeometry args={[0.04, 0.04, 1, 16]} />
+                <T.MeshStandardMaterial
+                    color={hardwareColor}
+                    metalness={0.7}
+                    roughness={0.3}
+                />
+            </T.Mesh>
+        </T.Group>
 
     </Canvas>
 </div>

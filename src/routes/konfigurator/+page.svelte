@@ -4,6 +4,7 @@
     let bodyColor = $state('#a63232');
     let selectedPickguard = $state(0);
     let hardwareColor = $state('#c0c0c0');
+    let tremoloAngle = $state(0);
 
     const colors = [
         { name: 'Fiesta Red', value: '#a63232' },
@@ -69,6 +70,7 @@
                 pickguardColor={pickguards[selectedPickguard].color}
                 pickguardMetalness={pickguards[selectedPickguard].metalness}
                 {hardwareColor}
+                {tremoloAngle}
             />
 
             <div class="pointer-events-none absolute bottom-6 left-6 text-xs text-black/50">
@@ -181,7 +183,39 @@
             <!-- Tremolohebel -->
 
             <div class="border-t border-black/10 py-6">
+
                 <h3 class="font-semibold">04 — Tremolohebel</h3>
+
+                <p class="mt-2 text-sm text-black/50">
+                    Position des Tremolohebels anpassen.
+                </p>
+
+                <div class="mt-5 flex items-center justify-between">
+                    <label for="tremolo" class="text-sm text-black/60">
+                        Winkel
+                    </label>
+
+                    <span class="font-semibold text-[#a63232]">
+                        {tremoloAngle}°
+                    </span>
+                </div>
+
+                <input
+                    id="tremolo"
+                    type="range"
+                    min="-90"
+                    max="90"
+                    step="5"
+                    bind:value={tremoloAngle}
+                    class="mt-4 w-full cursor-pointer accent-[#a63232]"
+                />
+
+                <div class="mt-2 flex justify-between text-xs text-black/40">
+                    <span>-90°</span>
+                    <span>0°</span>
+                    <span>90°</span>
+                </div>
+
             </div>
 
             <button
