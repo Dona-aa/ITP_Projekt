@@ -1,6 +1,8 @@
 <script>
     import { Canvas, T } from '@threlte/core';
     import { OrbitControls } from '@threlte/extras';
+
+    let { bodyColor = '#a63232' } = $props();
 </script>
 
 <div class="h-[600px] w-full">
@@ -27,7 +29,7 @@
 
         <T.Mesh>
             <T.BoxGeometry args={[2, 2, 2]} />
-            <T.MeshStandardMaterial color="#a63232" />
+            <T.MeshStandardMaterial color={bodyColor} />
         </T.Mesh>
 
     </Canvas>

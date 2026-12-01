@@ -1,5 +1,15 @@
 <script>
     import Konfigurator from '#lib/components/Konfigurator.svelte';
+
+    let bodyColor = $state('#a63232');
+
+    const colors = [
+        { name: 'Fiesta Red', value: '#a63232' },
+        { name: 'Black', value: '#151515' },
+        { name: 'Olympic White', value: '#e6d9bd' },
+        { name: 'Lake Placid Blue', value: '#416b8c' },
+        { name: 'Surf Green', value: '#91b5a1' }
+    ];
 </script>
 
 <svelte:head>
@@ -39,7 +49,7 @@
                 </p>
             </div>
 
-            <Konfigurator />
+            <Konfigurator {bodyColor} />
 
             <div class="absolute bottom-6 left-6 text-xs text-black/50">
                 Ziehen zum Drehen · Scrollen zum Zoomen
@@ -57,8 +67,27 @@
                 Konfiguration
             </h2>
 
-            <div class="mt-8 border-t border-black/10 py-6">
+           <div class="mt-8 border-t border-black/10 py-6">
                 <h3 class="font-semibold">01 — Korpusfarbe</h3>
+
+                <p class="mt-2 text-sm text-black/50">
+                    {colors.find(color => color.value === bodyColor)?.name}
+                </p>
+
+                <div class="mt-5 flex flex-wrap gap-3">
+                    {#each colors as color}
+                        <button
+                            class="size-10 rounded-full border border-black/10 transition hover:scale-110"
+                            class:ring-2={bodyColor === color.value}
+                            class:ring-offset-4={bodyColor === color.value}
+                            style:background-color={color.value}
+                            onclick={() => bodyColor = color.value}
+                            aria-label={color.name}
+                            aria-pressed={bodyColor === color.value}
+                            title={color.name}
+                        ></button>
+                    {/each}
+                </div>
             </div>
 
             <div class="border-t border-black/10 py-6">
