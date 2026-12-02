@@ -1,12 +1,13 @@
 <script>
     import Konfigurator from '#lib/components/Konfigurator.svelte';
 
-    let bodyColor = $state('#a63232');
+    let bodyColor = $state('#192e4d');
     let selectedPickguard = $state(0);
-    let hardwareColor = $state('#c0c0c0');
+    let hardwareColor = $state('#d9d9d9');
     let tremoloAngle = $state(0);
 
     const colors = [
+        { name: 'Navy Blue Metallic', value: '#192e4d' },
         { name: 'Fiesta Red', value: '#a63232' },
         { name: 'Black', value: '#151515' },
         { name: 'Olympic White', value: '#e6d9bd' },
@@ -21,15 +22,15 @@
     ];
 
     const hardwareOptions = [
-        { name: 'Chrome', color: '#c0c0c0' },
+        { name: 'Chrome', color: '#d9d9d9' },
         { name: 'Black', color: '#252525' },
         { name: 'Gold', color: '#c5a353' }
     ];
 
     function resetConfiguration() {
-        bodyColor = '#a63232';
+        bodyColor = '#192e4d';
         selectedPickguard = 0;
-        hardwareColor = '#c0c0c0';
+        hardwareColor = '#d9d9d9';
         tremoloAngle = 0;
     }
 </script>
@@ -60,7 +61,7 @@
 
     <div class="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
 
-        <div class="relative min-h-[600px] bg-[#e9e5dc]">
+        <div class="relative min-h-150 bg-[#e9e5dc] lg:sticky lg:top-6">
 
             <div class="pointer-events-none absolute top-6 left-6 z-10">
                 <p class="text-xs tracking-widest text-black/50">
@@ -110,7 +111,7 @@
 
                     {#each colors as color}
                         <button
-                            class="size-10 rounded-full border border-black/10 transition hover:scale-110"
+                            class="size-10 cursor-pointer rounded-full border border-black/10 transition hover:scale-110"
                             class:ring-2={bodyColor === color.value}
                             class:ring-offset-4={bodyColor === color.value}
                             style:background-color={color.value}
@@ -137,7 +138,7 @@
                         <button
                             onclick={() => selectedPickguard = index}
                             aria-pressed={selectedPickguard === index}
-                            class="flex w-full items-center gap-3 border px-4 py-3 text-left text-sm transition hover:border-black
+                            class="flex w-full cursor-pointer items-center gap-3 border px-4 py-3 text-left text-sm transition hover:border-black
                             {selectedPickguard === index
                                 ? 'border-black bg-black/5'
                                 : 'border-black/10'}"
@@ -168,7 +169,7 @@
                         <button
                             onclick={() => hardwareColor = hardware.color}
                             aria-pressed={hardwareColor === hardware.color}
-                            class="flex flex-col items-center gap-3 border px-3 py-4 text-xs transition hover:border-black
+                            class="flex cursor-pointer flex-col items-center gap-3 border px-3 py-4 text-xs transition hover:border-black
                             {hardwareColor === hardware.color
                                 ? 'border-black bg-black/5'
                                 : 'border-black/10'}"
@@ -179,7 +180,6 @@
                             ></span>
 
                             {hardware.name}
-
                         </button>
                     {/each}
 
@@ -198,6 +198,7 @@
                 </p>
 
                 <div class="mt-5 flex items-center justify-between">
+
                     <label for="tremolo" class="text-sm text-black/60">
                         Winkel
                     </label>
@@ -205,22 +206,23 @@
                     <span class="font-semibold text-[#a63232]">
                         {tremoloAngle}°
                     </span>
+
                 </div>
 
                 <input
                     id="tremolo"
                     type="range"
-                    min="-90"
-                    max="90"
-                    step="5"
+                    min="0"
+                    max="30"
+                    step="1"
                     bind:value={tremoloAngle}
                     class="mt-4 w-full cursor-pointer accent-[#a63232]"
                 />
 
                 <div class="mt-2 flex justify-between text-xs text-black/40">
-                    <span>-90°</span>
                     <span>0°</span>
-                    <span>90°</span>
+                    <span>15°</span>
+                    <span>30°</span>
                 </div>
 
             </div>
